@@ -118,7 +118,7 @@ from database import burn_transaction_number, normalize_txid as _burn_normalize_
 # الإعدادات الأساسية
 # ============================
 TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
-ADMIN_IDS = [1062895844]  # ← حط IDs الأدمنية هون
+ADMIN_IDS = [1633033471]  # ← حط IDs الأدمنية هون
 
 # ============================
 # 📊 قناة التقارير (التقرير اليومي 01:00 بتوقيت دمشق)
