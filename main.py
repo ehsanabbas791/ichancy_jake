@@ -1,3 +1,5 @@
+import httpx
+from telegram.request import HTTPXRequest
 from telegram import BotCommand
 from telegram.error import RetryAfter, Forbidden, BadRequest, TelegramError
 from telegram.ext import ApplicationBuilder, CommandHandler, MessageHandler, filters, CallbackQueryHandler, ApplicationHandlerStop, TypeHandler
@@ -13408,6 +13410,20 @@ async def _global_error_handler(update, context):
 
 
 # ============================
+# 🌐 إجبار IPv4 + مهل أطول (حل TimedOut عند تعليق IPv6 بالاستضافة)
+# ============================
+def make_request(**kw):
+    return HTTPXRequest(
+        connect_timeout=30,
+        read_timeout=30,
+        write_timeout=30,
+        pool_timeout=30,
+        httpx_kwargs={"transport": httpx.AsyncHTTPTransport(local_address="0.0.0.0")},
+        **kw,
+    )
+
+
+# ============================
 # تشغيل البوت
 # ============================
 if __name__ == "__main__":
@@ -13416,6 +13432,8 @@ if __name__ == "__main__":
     application = (
     ApplicationBuilder()
     .token(TOKEN)
+    .request(make_request())
+    .get_updates_request(make_request())
     .post_init(post_init)
     .build()
 )
